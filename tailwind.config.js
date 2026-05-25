@@ -1,0 +1,68 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: "class",
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./sections/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: { DEFAULT: "#3B82F6", dark: "#60A5FA", hover: "#2563EB" },
+        accent: { DEFAULT: "#8B5CF6", dark: "#A855F7" },
+        "light-bg": "#F8FAFC",
+        "light-bg2": "#F1F5F9",
+        "light-card": "#FFFFFF",
+        "light-border": "#CBD5E1",
+        "light-heading": "#0F172A",
+        "light-body": "#475569",
+        "light-muted": "#64748B",
+        "dark-bg": "#020617",
+        "dark-bg2": "#0F172A",
+        "dark-card": "#111827",
+        "dark-border": "#334155",
+        "dark-heading": "#F8FAFC",
+        "dark-body": "#CBD5E1",
+        "dark-muted": "#94A3B8",
+      },
+      fontFamily: {
+        display: ["'Syne'", "sans-serif"],
+        body: ["'DM Sans'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
+      },
+      backgroundImage: {
+        "grid-light": "linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px)",
+        "grid-dark": "linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px)",
+        "hero-glow-light": "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.12), transparent)",
+        "hero-glow-dark": "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139,92,246,0.25), transparent)",
+      },
+      backgroundSize: { "grid-size": "60px 60px" },
+      animation: {
+        float: "float 6s ease-in-out infinite",
+        "pulse-slow": "pulse 4s ease-in-out infinite",
+        "spin-slow": "spin 20s linear infinite",
+        "text-shimmer": "textShimmer 4s ease-in-out infinite",
+        "slide-up": "slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+        "scale-in": "scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)",
+      },
+      keyframes: {
+        float: { "0%, 100%": { transform: "translateY(0px)" }, "50%": { transform: "translateY(-20px)" } },
+        textShimmer: { "0%": { backgroundPosition: "0% 50%" }, "50%": { backgroundPosition: "100% 50%" }, "100%": { backgroundPosition: "0% 50%" } },
+        slideUp: { from: { opacity: 0, transform: "translateY(16px) scale(0.96)" }, to: { opacity: 1, transform: "translateY(0) scale(1)" } },
+        scaleIn: { from: { opacity: 0, transform: "scale(0.8)" }, to: { opacity: 1, transform: "scale(1)" } },
+      },
+      boxShadow: {
+        "card-light": "0 2px 20px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04)",
+        "card-dark": "0 4px 40px rgba(0,0,0,0.5)",
+        "primary-glow": "0 0 30px rgba(59,130,246,0.25)",
+        "btn-light": "0 4px 20px rgba(59,130,246,0.35)",
+        "btn-dark": "0 4px 20px rgba(96,165,250,0.25)",
+        "chat-light": "0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08)",
+        "chat-dark": "0 20px 60px rgba(0,0,0,0.6)",
+      },
+    },
+  },
+  plugins: [],
+};

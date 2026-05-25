@@ -1,0 +1,317 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Prevent flash of wrong theme ─── */
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+  /* All color transitions live here so theme switch is smooth */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ─── Theme: Light ─── */
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+/* ─── Theme: Dark ─── */
+.dark body {
+  background-color: #020617;
+  color: #F8FAFC;
+}
+
+/* ─── Smooth transition for all theme-affected elements ─── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+/* Don't animate transform/opacity with the above (breaks animations) */
+[class*="animate-"], [class*="transition-"] {
+  transition-property: revert;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3B82F6, #8B5CF6);
+  border-radius: 10px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60A5FA, #A855F7);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(59,130,246,0.2);
+  color: #2563EB;
+}
+.dark ::selection {
+  background: rgba(96,165,250,0.2);
+  color: #60A5FA;
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .gradient-text {
+  background: linear-gradient(135deg, #60A5FA 0%, #A855F7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animate {
+  background: linear-gradient(270deg, #3B82F6, #8B5CF6, #EC4899, #3B82F6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 4s ease-in-out infinite;
+}
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Btn Primary ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.45); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary > * { position: relative; z-index: 1; }
+
+/* ─── Glass card — Light ─── */
+.glass-card {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(203,213,225,0.6);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+.dark .glass-card {
+  background: rgba(17,24,39,0.6);
+  border: 1px solid rgba(51,65,85,0.5);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+}
+
+/* ─── Grid bg ─── */
+.grid-bg {
+  background-image: linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.dark .grid-bg {
+  background-image: linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px);
+}
+
+/* ─── Section padding ─── */
+.section-padding { padding: 100px 0; }
+
+/* ─── Orbs ─── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ─── Hero glow ─── */
+.hero-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.12), transparent);
+}
+.dark .hero-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139,92,246,0.25), transparent);
+}
+
+/* ─── Hover lift ─── */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(59,130,246,0.15);
+}
+.dark .hover-lift:hover {
+  box-shadow: 0 20px 50px rgba(96,165,250,0.12);
+}
+
+/* ─── Nav blur ─── */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Section heading accent ─── */
+.section-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: #3B82F6;
+  letter-spacing: 0.05em;
+}
+.dark .section-label { color: #60A5FA; }
+
+/* ─── Card border light/dark ─── */
+.card-border {
+  border: 1px solid #CBD5E1;
+}
+.dark .card-border {
+  border: 1px solid #334155;
+}
+
+/* ─── Input field ─── */
+.input-field {
+  background: rgba(248,250,252,0.8);
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-field::placeholder { color: #94A3B8; }
+.input-field:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  outline: none;
+}
+.dark .input-field {
+  background: rgba(17,24,39,0.6);
+  border-color: #334155;
+  color: #F8FAFC;
+}
+.dark .input-field:focus {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.12);
+}
+
+/* ─── Timeline ─── */
+.timeline-line {
+  background: linear-gradient(180deg, #3B82F6, #8B5CF6, transparent);
+}
+.dark .timeline-line {
+  background: linear-gradient(180deg, #60A5FA, #A855F7, transparent);
+}
+
+/* ─── Animated underline ─── */
+.animated-underline { position: relative; }
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+  transition: width 0.3s ease;
+}
+.animated-underline:hover::after { width: 100%; }
+
+/* ─── Chat widget ─── */
+.chat-popup {
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Chat messages scrollbar ─── */
+.chat-messages { overflow-y: auto; }
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(59,130,246,0.3);
+  border-radius: 2px;
+}
+.dark .chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(96,165,250,0.25);
+}
+
+/* ─── Tag chip ─── */
+.tag-chip {
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: #2563EB;
+}
+.dark .tag-chip {
+  background: rgba(96,165,250,0.1);
+  border-color: rgba(96,165,250,0.2);
+  color: #60A5FA;
+}
+
+/* ─── Neon border (dark only) ─── */
+.neon-border { border: 1px solid rgba(59,130,246,0.25); }
+.dark .neon-border {
+  border-color: rgba(96,165,250,0.25);
+  box-shadow: 0 0 20px rgba(96,165,250,0.08);
+}
+
+/* ─── Theme toggle button ─── */
+.theme-toggle {
+  width: 42px; height: 24px;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  background: #CBD5E1;
+}
+.dark .theme-toggle { background: #3B82F6; }
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.dark .theme-toggle-thumb { transform: translateX(18px); }
+
+/* ─── Skill bar track ─── */
+.skill-track {
+  background: rgba(203,213,225,0.4);
+}
+.dark .skill-track {
+  background: rgba(255,255,255,0.06);
+}
+
+/* ─── Project card ─── */
+.project-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+.dark .project-card {
+  background: #111827;
+  border-color: #1E293B;
+}
